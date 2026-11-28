@@ -1,4 +1,4 @@
-# JNM AnimTools — Blender Animator Workstation Suite (v2.1)
+# JNM AnimTools — Blender Animator Workstation Suite (v2.2)
 
 **Author:** Jose N. Molina ([jnmolina.com](http://jnmolina.com) • [@jnmolina](https://github.com/jnmolina))  
 **Co-Engineered & Built With:** **Antigravity** (Google DeepMind Agentic AI Assistant)  
@@ -76,10 +76,24 @@ All essential posing, timing, and camera navigation keys live under your **left 
 
 ---
 
-### 6. 1-Click Character Rig Spawner, 2D Pose Draw-Over & JNM PoseLib (`operators_rigs_poses.py`, `operators_layout.py`)
+### 6. 1-Click character Rig Spawner, 2D Pose Draw-Over & JNM PoseLib (`operators_rigs_poses.py`, `operators_layout.py`)
 * **1-Click Rig Spawner:** Scans your rig folders, imports via **Append** or **Reference (Link + Library Override)**, hides widget/metarig clutter, locks character geometry selection (`hide_select = True`) so you only click controls, and enters **Multi-Object Pose Mode**.
 * **2D Pose Draw-Over:** Toggle the 2D Sketch Pen (or hold `D + LMB`), insert blank 2D keyframes, toggle Green/Blue Onion Skinning, view clickable 2D Keyframe pills (`f1`, `f5`...), or toggle the dedicated **2D Timeline**.
 * **JNM PoseLib:** Copy, Paste, **Paste Flipped (`L <-> R`)**, **Mirror Pose in Place**, or save persistent JSON poses and blend them from `0%` to `125%`.
+
+---
+
+### 7. JNM Studio Lighting, Performance Mode Toggle & 1-Click MP4 Playblast / Final Render (`operators_lighting_render.py`)
+* **Always-Visible Performance vs. Look Toggle (`[⚡ Fast Anim (60fps)]` $\leftrightarrow$ `[✨ Nice Studio Look]`):**
+  * **Fast Anim Mode:** Switches viewports to clean Solid Studio + Cavity shading, enables Render Simplify (`Max Subdiv = 0` in viewport) and `Frame Drop` sync for smooth 60 FPS animation playback.
+  * **Nice Studio Look:** Automatically builds a 3-Point Studio Lighting Rig aimed at your character, enables EEVEE Raytracing, Soft Shadows, and Fast GI, and switches viewports to live Rendered mode.
+* **1-Click Studio Lighting & Curved Backdrop Presets:**
+  * **`Classic 3-Point`** (Warm Key + Cool Soft Fill + Crisp Back Rim), **`Golden Sunset`**, **`Hero Rim Glow`**, and **`Clean Daylight`**.
+  * Includes a live **`Rotate Lights 360°`** turntable slider, **`Brightness`** multiplier, and a non-selectable **`Curved Studio Floor Backdrop`** so your character casts grounded contact shadows.
+* **1-Click MP4 Video Output (Zero Blender Output Setup Needed):**
+  * Automatically configures H.264 `.mp4` output to `shots/renders/`.
+  * **`[🎬 1-Click Fast Playblast (.mp4)]`:** Temporarily hides rig bones/gizmos/HUDs, captures a clean viewport MP4 playblast in seconds, restores your controls, and opens the finished MP4 video!
+  * **`[✨ 1-Click Nice Studio Render (.mp4)]`:** Renders the full EEVEE Studio-Lit MP4 animation.
 
 ---
 

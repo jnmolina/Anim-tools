@@ -24,7 +24,7 @@ def draw_top_quick_bar(layout, context):
     wm = context.window_manager
     scene = context.scene
 
-    # 1. Instant Camera, Layout & Pose Unlock Bar
+    # 1. Instant Camera, Layout, Pose Unlock & Fast-Anim vs Nice-Render Toggle Bar
     box_top = layout.box()
     col_t = box_top.column(align=True)
 
@@ -33,6 +33,24 @@ def draw_top_quick_bar(layout, context):
     row_1.operator("jnm_anim.activate_all_rigs_pose_mode", text="Pose Rigs", icon='POSE_HLT')
     row_1.operator("jnm_anim.switch_shot_nav_cam", text="Shot/Nav (C)", icon='CAMERA_DATA').mode = 'TOGGLE'
     row_1.operator("jnm_anim.setup_dual_cam_graph_layout", text="3-View (Alt+V)", icon='FULLSCREEN_ENTER')
+
+    curr_perf = getattr(wm, "jnm_current_perf_mode", 'FAST_ANIM')
+    row_perf = col_t.row(align=True)
+    row_perf.scale_y = 1.3
+    op_fast = row_perf.operator(
+        "jnm_anim.set_performance_render_mode",
+        text="⚡ Fast Anim (60fps)",
+        icon='PLAY',
+        depress=(curr_perf == 'FAST_ANIM'),
+    )
+    op_fast.mode = 'FAST_ANIM'
+    op_nice = row_perf.operator(
+        "jnm_anim.set_performance_render_mode",
+        text="✨ Nice Studio Look",
+        icon='SHADING_RENDERED',
+        depress=(curr_perf == 'NICE_RENDER'),
+    )
+    op_nice.mode = 'NICE_RENDER'
 
     row_2 = col_t.row(align=True)
     row_2.scale_y = 1.15
@@ -55,6 +73,7 @@ def draw_top_quick_bar(layout, context):
         ('TIMING', "Timing", 'TIME'),
         ('CURVES', "Curves", 'GRAPH'),
         ('REF_MP', "JNM Ref", 'FILE_MOVIE'),
+        ('RENDER', "Render", 'LIGHT_SUN'),
     ]:
         op = row_nav1.operator("jnm_anim.switch_ui_tab", text=lbl, icon=icn, depress=(curr_tab == tab_id))
         op.tab = tab_id
@@ -576,7 +595,120 @@ def draw_page_poses(layout, context):
 
 
 # =============================================================================
-# PAGE 8: SHORTCUTS CHEAT-SHEET (?)
+# PAGE 8: JNM STUDIO LIGHTING & 1-CLICK MP4 PLAYBLAST / NICE RENDER
+# =============================================================================
+
+def draw_page_lighting_and_render(layout, context):
+    wm = context.window_manager
+    curr_perf = getattr(wm, "jnm_current_perf_mode", 'FAST_ANIM')
+    curr_preset = getattr(wm, "jnm_active_light_preset", 'STUDIO_3PT')
+
+    # --- 8A. Fast Animation (60 FPS) vs. Nice Studio Render Toggle ---
+    box_mode = layout.box()
+    col_m = box_mode.column(align=False)
+    col_m.label(text="1. Viewport Performance vs. Nice Look", icon='SHADING_RENDERED')
+
+    row_m = col_m.row(align=True)
+    row_m.scale_y = 1.5
+    op_f = row_m.operator(
+        "jnm_anim.set_performance_render_mode",
+        text="⚡ Fast Anim (60 FPS)",
+        icon='PLAY',
+        depress=(curr_perf == 'FAST_ANIM'),
+    )
+    op_f.mode = 'FAST_ANIM'
+    op_n = row_m.operator(
+        "jnm_anim.set_performance_render_mode",
+        text="✨ Nice Studio Look",
+        icon='SHADING_RENDERED',
+        depress=(curr_perf == 'NICE_RENDER'),
+    )
+    op_n.mode = 'NICE_RENDER'
+
+    # --- 8B. 1-Click Studio Lighting & Backdrop Presets ---
+    box_lt = layout.box()
+    col_l = box_lt.column(align=False)
+    col_l.label(text="2. 1-Click Studio Lighting Rig Presets", icon='LIGHT_SUN')
+
+    row_l1 = col_l.row(align=True)
+    row_l1.scale_y = 1.4
+    op_p1 = row_l1.operator(
+        "jnm_anim.apply_lighting_preset",
+        text="Classic 3-Point",
+        icon='LIGHT_AREA',
+        depress=(curr_preset == 'STUDIO_3PT'),
+    )
+    op_p1.preset = 'STUDIO_3PT'
+    op_p2 = row_l1.operator(
+        "jnm_anim.apply_lighting_preset",
+        text="Golden Sunset",
+        icon='LIGHT_SUN',
+        depress=(curr_preset == 'GOLDEN_HOUR'),
+    )
+    op_p2.preset = 'GOLDEN_HOUR'
+
+    row_l2 = col_l.row(align=True)
+    row_l2.scale_y = 1.4
+    op_p3 = row_l2.operator(
+        "jnm_anim.apply_lighting_preset",
+        text="Hero Rim Glow",
+        icon='LIGHT_SPOT',
+        depress=(curr_preset == 'HERO_DRAMATIC'),
+    )
+    op_p3.preset = 'HERO_DRAMATIC'
+    op_p4 = row_l2.operator(
+        "jnm_anim.apply_lighting_preset",
+        text="Clean Daylight",
+        icon='WORLD',
+        depress=(curr_preset == 'DAYLIGHT_CLEAN'),
+    )
+    op_p4.preset = 'DAYLIGHT_CLEAN'
+
+    col_l.separator(factor=0.3)
+    row_sl = col_l.row(align=True)
+    row_sl.scale_y = 1.25
+    row_sl.prop(wm, "jnm_light_rig_angle", text="Rotate Lights", slider=True)
+    row_sl.prop(wm, "jnm_light_intensity_mult", text="Brightness", slider=True)
+
+    row_fl = col_l.row(align=True)
+    row_fl.prop(wm, "jnm_light_show_backdrop", text="Show Curved Studio Floor (Catches Shadows)", toggle=True)
+
+    # --- 8C. 1-Click Export Video (.mp4 Playblast vs. Nice Final Render) ---
+    box_rnd = layout.box()
+    col_r = box_rnd.column(align=False)
+    row_rh = col_r.row(align=True)
+    row_rh.label(text="3. 1-Click Export MP4 Video", icon='RENDER_ANIMATION')
+    row_rh.operator("jnm_anim.open_renders_folder", text="Open Folder", icon='FILE_FOLDER')
+
+    col_r.prop(wm, "jnm_render_output_dir", text="Save To")
+
+    row_pb = col_r.row(align=True)
+    row_pb.scale_y = 1.5
+    row_pb.operator(
+        "jnm_anim.quick_render_video",
+        text="🎬 1-Click Fast Playblast (.mp4)",
+        icon='FILE_MOVIE',
+    ).render_type = 'PLAYBLAST'
+
+    row_fn = col_r.row(align=True)
+    row_fn.scale_y = 1.5
+    row_fn.operator(
+        "jnm_anim.quick_render_video",
+        text="✨ 1-Click Nice Studio Render (.mp4)",
+        icon='RENDER_ANIMATION',
+    ).render_type = 'FINAL_RENDER'
+
+    row_st = col_r.row(align=True)
+    row_st.scale_y = 1.25
+    row_st.operator(
+        "jnm_anim.quick_render_video",
+        text="📸 Test Single Frame Snapshot",
+        icon='RENDER_STILL',
+    ).render_type = 'STILL_FRAME'
+
+
+# =============================================================================
+# PAGE 9: SHORTCUTS CHEAT-SHEET (?)
 # =============================================================================
 
 def draw_page_help(layout, context):
@@ -615,6 +747,8 @@ def draw_unified_jnm_navigator(layout, context):
         draw_page_sketch_and_motrails(layout, context)
     elif tab == 'POSES':
         draw_page_poses(layout, context)
+    elif tab == 'RENDER':
+        draw_page_lighting_and_render(layout, context)
     elif tab == 'HELP':
         draw_page_help(layout, context)
 
@@ -687,17 +821,24 @@ def draw_graph_editor_header(self, context):
 
 
 def draw_view3d_header(self, context):
-    """Clean Camera, Layout, Sketch & Timing quick-bar in the 3D Viewport top header"""
+    """Clean Camera, Layout, Fast/Nice Look, Sketch & Timing quick-bar in the 3D Viewport top header"""
     layout = self.layout
     wm = context.window_manager
     curr_step = getattr(wm, "jnm_step_value", 2)
     is_drawing = getattr(wm, "jnm_sketch_mode_active", False)
+    curr_perf = getattr(wm, "jnm_current_perf_mode", 'FAST_ANIM')
 
     row = layout.row(align=True)
     row.separator()
     row.operator("jnm_anim.activate_all_rigs_pose_mode", text="Pose Rigs", icon='POSE_HLT')
     row.operator("jnm_anim.switch_shot_nav_cam", text="Shot/Nav (C)", icon='CAMERA_DATA').mode = 'TOGGLE'
     row.operator("jnm_anim.setup_dual_cam_graph_layout", text="3-View (Alt+V)", icon='FULLSCREEN_ENTER')
+    row.operator(
+        "jnm_anim.set_performance_render_mode",
+        text="✨ Nice Look" if curr_perf == 'FAST_ANIM' else "⚡ Fast 60fps",
+        icon='SHADING_RENDERED' if curr_perf == 'FAST_ANIM' else 'PLAY',
+        depress=(curr_perf == 'NICE_RENDER'),
+    ).mode = 'TOGGLE'
     row.operator("jnm_anim.sketch_draw_over", text="2D Sketch", icon='GREASEPENCIL', depress=is_drawing).action = 'TOGGLE_DRAW'
     for s_val in (1, 2, 3, 4):
         op = row.operator("jnm_anim.set_step_preset", text=f"{s_val}s", depress=(curr_step == s_val))
@@ -722,6 +863,7 @@ def register():
             ('TIMING', "Timing", "1s/2s/3s/4s Timing, Nudge Keys, Re-Time, and JNM FindTime"),
             ('CURVES', "Curves", "Tangents, Break/Flatten Handles, and JNM Breakdown Sliders"),
             ('REF_MP', "JNM Ref", "JNM RefViewer Video Reference Player, Corner HUD & .bmk Bookmarks"),
+            ('RENDER', "Render", "1-Click Studio Lighting Presets, Fast Anim vs Nice Render Toggle & MP4 Playblast"),
             ('RIGS', "Rigs", "1-Click Character Rig Spawner & Transform Resets"),
             ('SPACE', "SpaceSwitch", "JNM SpaceSwitch Parent Constraints, World/Aim Locators & Gimbal Order Baker"),
             ('SKETCH', "2D Draw", "2D Pose Draw-Over Keyframes, Onion Skinning, and 3D Motion Trails"),

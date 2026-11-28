@@ -15,7 +15,7 @@
 bl_info = {
     "name": "JNM AnimTools (Animator Workstation Suite)",
     "author": "Jose N. Molina (jnmolina.com)",
-    "version": (2, 1, 0),
+    "version": (2, 2, 0),
     "blender": (3, 3, 0),
     "location": "3D View & Graph Editor > Sidebar (N) > JNM Anim | Header | Hotkey: Tilde (~)",
     "description": (
@@ -23,7 +23,7 @@ bl_info = {
         "Left-hand shortcuts (W/E/R + X/Y/Z Axis Lock, 1/2 Key Flip, 3/4 Frame Flip, "
         "S Keyframe, Z Curve-Preserving Insert Key), 1s/2s/3s/4s/Custom Timing, "
         "JNM FindTime, MoveKeys, ReTime, SetSelect, MoTrails, Shot/Nav Cam + Graph Layout, "
-        "JNM SpaceSwitch, JNM RefViewer, JNM PoseLib, and JNM Curve & Breakdown Sliders."
+        "JNM SpaceSwitch, JNM RefViewer, JNM PoseLib, JNM Curve Shapers, and 1-Click Studio Lighting & MP4 Render."
     ),
     "doc_url": "https://github.com/jnmolina/Anim-tools",
     "category": "Animation",
@@ -40,6 +40,7 @@ from . import (
     operators_rigs_poses,
     operators_reparent_gimbal,
     operators_reference,
+    operators_lighting_render,
     ui_panels,
     keymap_setup,
 )
@@ -52,6 +53,7 @@ modules = (
     operators_rigs_poses,
     operators_reparent_gimbal,
     operators_reference,
+    operators_lighting_render,
     ui_panels,
     keymap_setup,
 )
