@@ -41,6 +41,7 @@ from . import (
     operators_reparent_gimbal,
     operators_reference,
     operators_lighting_render,
+    operators_sync_mwk,
     ui_panels,
     keymap_setup,
 )
@@ -54,6 +55,7 @@ modules = (
     operators_reparent_gimbal,
     operators_reference,
     operators_lighting_render,
+    operators_sync_mwk,
     ui_panels,
     keymap_setup,
 )

@@ -14,6 +14,7 @@
 import bpy
 from bpy.types import Panel, Operator
 from .operators_reference import get_scene_bookmarks
+from .operators_sync_mwk import get_installed_mwk_version, _SYNC_STATE
 
 
 # =============================================================================
@@ -712,6 +713,29 @@ def draw_page_lighting_and_render(layout, context):
 # =============================================================================
 
 def draw_page_help(layout, context):
+    # --- Maya Workflow Kit 1-Click GitHub Sync Box ---
+    box_sync = layout.box()
+    col_s = box_sync.column(align=False)
+    ver = _SYNC_STATE.get("installed_version") or get_installed_mwk_version()
+    status = _SYNC_STATE.get("status", "Idle")
+    row_sh = col_s.row(align=True)
+    row_sh.label(text=f"Maya Workflow Kit (v{ver})", icon='WORLD')
+    if status and status != "Idle":
+        row_sh.label(text=status)
+
+    row_sb = col_s.row(align=True)
+    row_sb.scale_y = 1.4
+    op_sync = row_sb.operator(
+        "jnm_anim.sync_maya_workflow_kit",
+        text="Syncing..." if _SYNC_STATE.get("running") else "Check & Sync Latest from GitHub",
+        icon='FILE_REFRESH',
+    )
+    op_sync.force_reinstall = False
+    op_force = row_sb.operator("jnm_anim.sync_maya_workflow_kit", text="Force Re-Sync", icon='IMPORT')
+    op_force.force_reinstall = True
+
+    layout.separator(factor=0.5)
+
     box = layout.box()
     col = box.column(align=True)
     col.label(text="JNM Left-Hand Animator Shortcuts:", icon='KEYINGSET')
