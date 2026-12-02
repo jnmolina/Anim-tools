@@ -200,7 +200,8 @@ def _background_drive_sync_worker(mode='TWO_WAY', userpref_path="", jnm_zip_path
                 rclone_exe,
                 [
                     "copy", f"{DRIVE_REMOTE_NAME}:", LOCAL_SYNC_ROOT,
-                    "--update", "--transfers", "6", "--checkers", "8",
+                    "--update", "--transfers", "3", "--checkers", "4",
+                    "--tpslimit", "4", "--drive-chunk-size", "64M",
                 ],
             )
             if rc != 0:
@@ -245,7 +246,8 @@ def _background_drive_sync_worker(mode='TWO_WAY', userpref_path="", jnm_zip_path
                 rclone_exe,
                 [
                     "copy", LOCAL_SYNC_ROOT, f"{DRIVE_REMOTE_NAME}:",
-                    "--update", "--transfers", "6", "--checkers", "8",
+                    "--update", "--transfers", "3", "--checkers", "4",
+                    "--tpslimit", "4", "--drive-chunk-size", "64M",
                 ],
             )
             if rc != 0:
