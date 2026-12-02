@@ -15,7 +15,7 @@
 bl_info = {
     "name": "JNM AnimTools (Animator Workstation Suite)",
     "author": "Jose N. Molina (jnmolina.com)",
-    "version": (2, 2, 0),
+    "version": (2, 2, 1),
     "blender": (3, 3, 0),
     "location": "3D View & Graph Editor > Sidebar (N) > JNM Anim | Header | Hotkey: Tilde (~)",
     "description": (
@@ -42,6 +42,7 @@ from . import (
     operators_reference,
     operators_lighting_render,
     operators_sync_mwk,
+    operators_sync_drive,
     ui_panels,
     keymap_setup,
 )
@@ -56,6 +57,7 @@ modules = (
     operators_reference,
     operators_lighting_render,
     operators_sync_mwk,
+    operators_sync_drive,
     ui_panels,
     keymap_setup,
 )

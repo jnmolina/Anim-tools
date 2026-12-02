@@ -15,6 +15,7 @@ import bpy
 from bpy.types import Panel, Operator
 from .operators_reference import get_scene_bookmarks
 from .operators_sync_mwk import get_installed_mwk_version, _SYNC_STATE
+from .operators_sync_drive import _DRIVE_SYNC_STATE
 
 
 # =============================================================================
@@ -713,6 +714,34 @@ def draw_page_lighting_and_render(layout, context):
 # =============================================================================
 
 def draw_page_help(layout, context):
+    # --- Workstation Google Drive Sync Box (rclone) ---
+    box_drv = layout.box()
+    col_d = box_drv.column(align=False)
+    d_status = _DRIVE_SYNC_STATE.get("status", "Idle")
+    row_dh = col_d.row(align=True)
+    row_dh.label(text="Workstation Sync (Google Drive)", icon='URL')
+    if d_status and d_status != "Idle":
+        row_dh.label(text=d_status)
+
+    row_d1 = col_d.row(align=True)
+    row_d1.scale_y = 1.45
+    op_tw = row_d1.operator(
+        "jnm_anim.sync_workstation_drive",
+        text="Syncing Drive..." if _DRIVE_SYNC_STATE.get("running") else "Sync Workstation 2-Way (Drive)",
+        icon='FILE_REFRESH',
+    )
+    op_tw.mode = 'TWO_WAY'
+
+    row_d2 = col_d.row(align=True)
+    row_d2.scale_y = 1.25
+    op_pull = row_d2.operator("jnm_anim.sync_workstation_drive", text="Pull from Drive", icon='IMPORT')
+    op_pull.mode = 'PULL'
+    op_push = row_d2.operator("jnm_anim.sync_workstation_drive", text="Push to Drive", icon='EXPORT')
+    op_push.mode = 'PUSH'
+    row_d2.operator("jnm_anim.open_workstation_sync_folder", text="Open Folder", icon='FILE_FOLDER')
+
+    layout.separator(factor=0.4)
+
     # --- Maya Workflow Kit 1-Click GitHub Sync Box ---
     box_sync = layout.box()
     col_s = box_sync.column(align=False)

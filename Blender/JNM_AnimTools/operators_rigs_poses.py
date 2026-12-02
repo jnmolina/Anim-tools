@@ -27,6 +27,8 @@ RIG_FOLDERS_JSON = os.path.join(CONFIG_DIR, "rig_folders.json")
 POSE_LIB_DIR = os.path.join(CONFIG_DIR, "PoseLibrary")
 
 DEFAULT_RIG_FOLDERS = [
+    os.path.join(os.path.expanduser("~"), "Projects", "animation", "Blender_Workstation_Sync", "rigs"),
+    os.path.join(os.path.expanduser("~"), "Projects", "animation", "Blender_Workstation_Sync", "P2Design"),
     r"C:\Users\Jose\Projects\animation\Blender\rigs",
     r"C:\Users\Jose\Projects\blender\P2Design\Alive! Animation\Course-files\files - Blender 4.x\03",
     r"C:\Users\Jose\Projects\blender\P2Design\Alive! Animation\Course-files\files - Blender 4.x\04",
@@ -67,6 +69,21 @@ FRIENDLY_RIG_NAMES = {
     "rig_spidergwen_1.2.blend": "Character: Spider-Gwen (Spider-Verse Rig)",
     "xpea_miles_morales_rig_v4.blend": "Character: Miles Morales v4 (Spider-Verse Rig)",
     "xp_spiderman_2099_rig.blend": "Character: Spider-Man 2099 (Spider-Verse Rig)",
+    "crimson-ronin.blend": "P2Design: Crimson Ronin Character Rig",
+    "kibali.blend": "P2Design: Kibali Character Rig",
+    "2d camera rig.blend": "P2Design: 2D Camera Rig",
+    "p2m_big.blend": "P2Design: P2M Mannequin (Big)",
+    "p2m_female.blend": "P2Design: P2M Mannequin (Female)",
+    "p2m_regular.blend": "P2Design: P2M Mannequin (Regular)",
+    "p2m_strong.blend": "P2Design: P2M Mannequin (Strong)",
+    "akali1.4.blend": "Character: Akali v1.4 (League Rig)",
+    "akali1.3 (3.x).blend": "Character: Akali v1.3 (Blender 3.x)",
+    "ash.blend": "Character: Ash Ketchum Rig",
+    "daffyduck_rig.blend": "Character: Daffy Duck Rig",
+    "rig - delta_1.0.blend": "Character: Delta 1.0 (Agora Rig)",
+    "rig - acomm_robot_gun_1.0.blend": "Prop/Creature: Agora Robot Gun 1.0",
+    "rig - lego_alpha_1.5.blend": "Character: Lego Alpha 1.5 (Agora Rig)",
+    "rig - lego_base_1.1.blend": "Character: Lego Base 1.1 (Agora Rig)",
 }
 
 _RIG_CACHE = []
